@@ -1,0 +1,12 @@
+{
+  "floor_y": 416,
+  "attack_reach_px": 56,
+  "invuln_frames": 45,
+  "guard_break_frames": 30,
+  "riposte_window_frames": 45,
+  "parry_cooldown_sec": 1.0,
+  "jump_buffer_frames": 6,
+  "parry_buffer_frames": 4,
+  "melee_vertical_px": 40,
+  "sight_vertical_px": 64
+}

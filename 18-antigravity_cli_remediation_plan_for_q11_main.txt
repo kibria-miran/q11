@@ -1,0 +1,191 @@
+================================================================================
+ANTIGRAVITY CLI REMEDIATION & FIX PLAN: q11-main (SANDGLASS PRINCE)
+================================================================================
+Target Archive: 18=q11-main.zip (Extracted Root: q11-main/)
+Project Type: Python 2D Action/Stealth Platformer (Pygame-style architecture)
+Status: FAULTY / STRUCTURALLY INCOMPLETE FOR GIT & AI-AGENT STANDARDS
+
+--------------------------------------------------------------------------------
+1. CRITICAL LIMITATION NOTICE (READ BEFORE EXECUTING)
+--------------------------------------------------------------------------------
+Only the ZIP file listing (metadata, directory structure, and byte sizes) was 
+provided in the analysis context. The raw source code inside the files was NOT 
+readable. 
+
+Therefore, Antigravity CLI MUST execute the "INSPECT" steps below before 
+applying any code modifications to avoid hallucinating missing logic. All 
+structural, packaging, and metadata faults identified below are 100% verified 
+from the directory listing.
+
+--------------------------------------------------------------------------------
+2. IDENTIFIED FAULTS (FROM REPO STRUCTURE & METADATA)
+--------------------------------------------------------------------------------
+[FAULT 1 - CRITICAL] Missing Python Package Markers (`__init__.py`)
+- Directories `core/`, `entities/`, `systems/`, `tests/`, `tools/`, `ui/`, 
+  and `world/` are all missing `__init__.py` files.
+- Impact: Python imports across modules and test discovery (e.g., `pytest` or 
+  `python -m unittest`) can fail or behave inconsistently depending on the 
+  working directory and Python version.
+
+[FAULT 2 - CRITICAL] Missing Dependency & Packaging Manifest
+- No `requirements.txt`, `pyproject.toml`, or `setup.py` exists in the root.
+- Impact: Automated runners, CI/CD, and AI agents cannot determine required 
+  third-party packages (e.g., `pygame`, `pytest`) or Python version.
+
+[FAULT 3 - CRITICAL] Missing Repository Documentation & Entry Instructions
+- No `README.md` exists.
+- The only doc file is `SANDGLASS_PRINCE_PRODUCTION_GDD.txt` (19,837 bytes), 
+  which is a Game Design Document rather than a repository setup/run guide.
+
+[FAULT 4 - HIGH] Repository Naming & Metadata Mismatch
+- The archive is named `18=q11-main.zip` with root folder `q11-main/`.
+- The internal project is clearly "Sandglass Prince" (per 
+  `SANDGLASS_PRINCE_PRODUCTION_GDD.txt`).
+- Impact: Wrong/opaque repo name (`q11-main`) violates clear naming standards 
+  if this repo is expected to be identifiable as an AI-agent/game project.
+
+[FAULT 5 - HIGH] Missing AI-Agent / Evaluation Harness (If Required)
+- The user noted these repos are "made in a sense that they behave like ai 
+  agents." Currently, `q11-main` only contains a game engine/prototype 
+  (`main.py`, `core/`, `entities/`, `systems/`, `world/`, `ui/`, `data/`).
+- There is NO `agent.py`, `policy.py`, `env.py`, or `gym` wrapper present.
+- Impact: If the expected repo MUST behave like an AI agent or expose an agent 
+  interface, the codebase itself is either the WRONG codebase or is missing 
+  its entire agent/controller layer.
+
+[FAULT 6 - MEDIUM] Possible Incomplete Level/Test Parity
+- `data/levels/` contains `stage_01`, `stage_02`, `stage_03` (both `.ascii` and `.json`).
+- `entities/` contains `archer.py`, `iron_warden.py`, `player.py`, 
+  `shield_bearer.py`, `swordsman.py`.
+- `tests/` contains tests for `archer`, `combat_resolver`, `guard_break`, 
+  `levels`, `shield_bearer`, `smoke`, `sprites`, and `vertical`, but NO 
+  dedicated tests for `iron_warden.py`, `swordsman.py`, `player.py`, or 
+  `stealth_combat.py`.
+
+[FAULT 7 - LOW] Minimal `.gitignore`
+- `.gitignore` is only 46 bytes. It likely omits standard Python artifacts 
+  (`__pycache__/`, `*.pyc`, `.pytest_cache/`, `.venv/`, `dist/`, `.env`).
+
+--------------------------------------------------------------------------------
+3. STEP-BY-STEP INSTRUCTIONS FOR ANTIGRAVITY CLI
+--------------------------------------------------------------------------------
+Execute these steps sequentially inside the extracted `q11-main/` directory.
+
+--- STEP 1: INSPECT & VERIFY CODEBASE IDENTITY (NO HALLUCINATIONS) ---
+Run the following commands to inspect the actual code before editing:
+1. Check `config.json` and `main.py` header/imports:
+   cat config.json
+   head -n 60 main.py
+2. Check if this is truly a pure game or if it has hidden AI/agent hooks:
+   grep -rn "agent\|policy\|gym\|reward\|observation\|ai" core/ entities/ systems/ main.py
+3. Check the first 40 lines of the GDD to confirm the project spec:
+   head -n 40 SANDGLASS_PRINCE_PRODUCTION_GDD.txt
+4. Identify all external imports used in the codebase:
+   grep -rn "^import \|^from " --include="*.py" . | sort -u
+
+DECISION GATE:
+- If the target task expects a **game repo ("Sandglass Prince")**: Proceed to 
+  Step 2 through Step 6.
+- If the target task expects an **AI agent repo** and `grep` in 1.2 returns 
+  nothing: STOP and flag this repository as `WRONG_CODEBASE` (it is a 2D 
+  action-stealth game, not an AI agent), or wrap it with a headless agent 
+  interface only if explicitly required by your specification.
+
+--- STEP 2: ADD MISSING `__init__.py` FILES ---
+Create empty `__init__.py` files in every Python package directory so imports 
+and test discovery work reliably:
+touch core/__init__.py
+touch entities/__init__.py
+touch systems/__init__.py
+touch tests/__init__.py
+touch tools/__init__.py
+touch ui/__init__.py
+touch world/__init__.py
+
+--- STEP 3: GENERATE `requirements.txt` ---
+Based on the exact output of Step 1.4 (`grep` for imports), create 
+`requirements.txt` in the repo root. At a minimum, include whatever external 
+libraries appear in the imports (commonly `pygame` and `pytest`):
+cat << 'EOF' > requirements.txt
+# Verify exact versions against Step 1.4 import scan before committing
+pygame>=2.5.0
+pytest>=7.4.0
+EOF
+
+--- STEP 4: HARDEN `.gitignore` ---
+Replace/append the 46-byte `.gitignore` with a complete Python `.gitignore`:
+cat << 'EOF' > .gitignore
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs & Temp
+*.log
+EOF
+
+--- STEP 5: RUN EXISTING TESTS & FIX ONLY REAL FAILURES ---
+Create/activate a virtual environment, install dependencies, and run pytest:
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pytest -v
+
+RULES FOR ANTIGRAVITY CLI DURING FIXES:
+1. Do NOT rewrite working game logic in `main.py`, `systems/`, or `entities/`.
+2. Do NOT delete `data/levels/stage_0*.ascii` or `.json` files.
+3. If `pytest` fails due to `ModuleNotFoundError`, verify `sys.path` or add a 
+   `pytest.ini` / `pyproject.toml` with `pythonpath = .`:
+   cat << 'EOF' > pytest.ini
+   [pytest]
+   pythonpath = .
+   testpaths = tests
+   EOF
+4. If `pytest` fails due to headless display errors (common with `pygame` in 
+   CLI/CI environments), re-run with:
+   SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy pytest -v
+5. Only modify source code files where `pytest -v` reports an explicit error 
+   (syntax error, missing import, assertion failure, or missing file path).
+
+--- STEP 6: CREATE `README.md` ---
+Create a clear `README.md` in the root directory documenting:
+- Project name: Sandglass Prince (`q11-main`)
+- Reference to `SANDGLASS_PRINCE_PRODUCTION_GDD.txt`
+- Exact directory layout (`core/`, `entities/`, `systems/`, `world/`, `ui/`, 
+  `data/levels/`, `tools/`, `tests/`)
+- Installation instructions (`pip install -r requirements.txt`)
+- How to run the game (`python main.py`)
+- How to run the test suite (`SDL_VIDEODRIVER=dummy pytest -v`)
+- How to regenerate levels from ASCII (`python tools/ascii_to_level.py`)
+
+--- STEP 7: GIT INITIALIZATION & VERIFICATION ---
+1. Verify no temporary/cache files are staged:
+   git status
+2. Rename the GitHub repository (when uploading) from `q11-main` to a clear, 
+   descriptive name (e.g., `sandglass-prince`) if permitted by your workflow.
+3. Commit with a descriptive message:
+   git add .
+   git commit -m "Fix repo structure: add __init__.py, requirements.txt, pytest.ini, README.md, and harden .gitignore"
+4. Re-verify clean state:
+   git log -n 1 --stat
+
+================================================================================
+END OF REMEDIATION PLAN
+================================================================================
